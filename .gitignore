@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.vscode/
+
+chrome-dom.txt
+
+alive-ui/node_modules/
+alive-ui/dist/
+alive-ui/.env
+alive-ui/*.log
+alive-ui/tmp-playwright-check.js
+alive-ui/tmp-playwright-check.cjs
+alive-ui/vite-dev.log

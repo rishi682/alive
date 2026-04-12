@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-[#06060f] text-white font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% 0%,   rgba(124,58,237,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%,  rgba(37,99,235,0.10)  0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 50%,   rgba(6,182,212,0.04)  0%, transparent 70%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 3px; height: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(124,58,237,0.45); border-radius: 2px; }
+  ::selection { background: rgba(124,58,237,0.35); color: white; }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255,255,255,0.032);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+  }
+  .glass-md {
+    background: rgba(255,255,255,0.052);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 20px;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #c084fc 0%, #818cf8 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    border: 1px solid rgba(124,58,237,0.35);
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba(124,58,237,0.4);
+  }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+}
+
+/* ── Typing dots ─────────────────────────────── */
+.dot-bounce {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dotBounce 1.4s ease-in-out infinite;
+}
+.dot-bounce:nth-child(2) { animation-delay: 0.18s; }
+.dot-bounce:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes dotBounce {
+  0%, 60%, 100% { transform: translateY(0);    opacity: 0.3; }
+  30%            { transform: translateY(-6px); opacity: 1;   }
+}
+
+/* ── Fade / scale entrances ──────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+.fade-up { animation: fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.fade-in { animation: fadeIn 0.3s ease both; }
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+.scale-in { animation: scaleIn 0.35s cubic-bezier(0.16,1,0.3,1) both; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+.slide-down { animation: slideDown 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+
+/* ── Shimmer (loading overlay) ───────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(255,255,255,0.045) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ── Spin variants ───────────────────────────── */
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.spin-slow    { animation: spinSlow 4s linear infinite; }
+.spin-reverse { animation: spinSlow 3s linear infinite reverse; }
+.spin-med     { animation: spinSlow 2s linear infinite; }
+
+/* ── Orbit dots ──────────────────────────────── */
+@keyframes orbitCW {
+  from { transform: rotate(0deg)    translateX(32px) rotate(0deg);    }
+  to   { transform: rotate(360deg)  translateX(32px) rotate(-360deg); }
+}
+@keyframes orbitCCW {
+  from { transform: rotate(0deg)    translateX(22px) rotate(0deg);   }
+  to   { transform: rotate(-360deg) translateX(22px) rotate(360deg); }
+}
+.orbit-cw  { animation: orbitCW  4s linear infinite; }
+.orbit-ccw { animation: orbitCCW 3s linear infinite; }
+
+/* ── Node glow pulse (uses CSS vars) ─────────── */
+@keyframes nodeGlowPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px var(--node-color, rgba(124,58,237,0.5)),
+      0 0 12px var(--node-glow,  rgba(124,58,237,0.2));
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px var(--node-color, rgba(124,58,237,0.7)),
+      0 0 28px var(--node-glow,  rgba(124,58,237,0.4));
+  }
+}
+.node-glow-pulse { animation: nodeGlowPulse 2s ease-in-out infinite; }
+
+/* ── Connector flow pulse ────────────────────── */
+@keyframes connectorFlow {
+  0%, 100% { opacity: 0.2; }
+  50%       { opacity: 0.85; }
+}
+.connector-flow { animation: connectorFlow 1.5s ease-in-out infinite; }
+
+/* ── Ping (active node dot) ──────────────────── */
+@keyframes ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+.ping { animation: ping 1.2s cubic-bezier(0,0,0.2,1) infinite; }
+
+/* ── Amber pulse (low-conf nodes) ────────────── */
+@keyframes amberPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(245,158,11,0.4), 0 0 10px rgba(245,158,11,0.12); }
+  50%       { box-shadow: 0 0 0 3px rgba(245,158,11,0.7), 0 0 22px rgba(245,158,11,0.28); }
+}
+.amber-pulse { animation: amberPulse 2s ease-in-out infinite; }
+
+/* ── Emerald flash (threshold reached) ──────── */
+@keyframes flashEmerald {
+  0%, 100% { box-shadow: none; }
+  50%       { box-shadow: 0 0 0 3px rgba(16,185,129,0.6), 0 0 18px rgba(16,185,129,0.3); }
+}
+.flash-emerald { animation: flashEmerald 0.55s ease 3; }
+
+/* ── Consensus bar fill ──────────────────────── */
+@keyframes consensusFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+.consensus-fill { animation: consensusFill 2.5s cubic-bezier(0.4,0,0.2,1) forwards; }
+
+/* ── Number flash (score update) ─────────────── */
+@keyframes numFlash {
+  0%   { opacity: 0.25; transform: translateY(4px); }
+  100% { opacity: 1;    transform: translateY(0);   }
+}
+.num-flash { animation: numFlash 0.35s ease both; }
+
+/* ── Confidence bar smooth transition ────────── */
+.conf-bar-transition {
+  transition: width 0.9s cubic-bezier(0.4,0,0.2,1),
+              background 0.7s ease;
+}
+
+/* ── Subtle card hover lift ──────────────────── */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* ── Pipeline active node scale pulse ────────── */
+@keyframes nodePulse {
+  0%, 100% { transform: scale(1.08); }
+  50%       { transform: scale(1.13); }
+}
+.node-pulse { animation: nodePulse 1.8s ease-in-out infinite; }
+
+@keyframes contradictionFlash {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); }
+  35% { box-shadow: 0 0 0 2px rgba(244,63,94,0.45), 0 0 24px rgba(244,63,94,0.18); }
+}
+.contradiction-flash { animation: contradictionFlash 1.2s ease-in-out 2; }
+
+@keyframes refusalPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
+  50% { box-shadow: 0 0 0 2px rgba(245,158,11,0.35), 0 0 20px rgba(245,158,11,0.16); }
+}
+.refusal-pulse { animation: refusalPulse 2.2s ease-in-out infinite; }
+
+@keyframes safeFailureBanner {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+.safe-failure-banner { animation: safeFailureBanner 1.8s ease-in-out infinite; }
