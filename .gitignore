@@ -1,8 +1,21 @@
 .DS_Store
 .idea/
 .vscode/
+*.log
+logs/
+*.local
+.env
+**/.env
+__pycache__/
+**/__pycache__/
+*.pyc
 
 chrome-dom.txt
+test-dot.png
+
+alive-api/.env
+alive-api/alive_memory.db
+*.db
 
 alive-ui/node_modules/
 alive-ui/dist/

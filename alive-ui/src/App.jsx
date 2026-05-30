@@ -15,6 +15,8 @@ import { DisagreementHeatmap } from './components/DisagreementHeatmap'
 import { ConfidenceExplainer } from './components/ConfidenceExplainer'
 import { EvidenceLayer } from './components/EvidenceLayer'
 import { FailureCard } from './components/FailureCard'
+import { ResearchDashboard } from './components/ResearchDashboard'
+import { ResearchModeToggle } from './components/ResearchModeToggle'
 
 // Error boundary to catch crashes
 class ErrorBoundary extends React.Component {
@@ -53,7 +55,7 @@ const MEMORY_STORE = [
   { id: 4, query: 'How does CRISPR gene editing work?', topic: 'Biology',   conf: 89 },
 ]
 
-function Header({ isProcessing, isLowConf, apiError }) {
+function Header({ isProcessing, isLowConf, apiError, researchMode, onToggleResearch }) {
   return (
     <header className="sticky top-0 z-50 flex items-center justify-between border-b border-white/[0.06] bg-[#06060f]/90 px-5 py-3.5 backdrop-blur-xl">
       <div className="flex items-center gap-3">
@@ -66,6 +68,7 @@ function Header({ isProcessing, isLowConf, apiError }) {
         </div>
       </div>
       <div className="flex items-center gap-2">
+        <ResearchModeToggle enabled={researchMode} onToggle={onToggleResearch} />
         <div className={clsx(
           'hidden rounded-full border px-2.5 py-1 text-[11px] font-semibold sm:flex',
           apiError === 'demo'
@@ -461,6 +464,7 @@ function AppInner() {
     disagreementHeatmap, evidenceLayer, difficultyInfo, confidenceExplainer,
     runPipeline, reset,
     latestConf, isLowConf,
+    researchMode, setResearchMode,
   } = useALIVE()
 
   const inputRef = useRef(null)
@@ -497,7 +501,8 @@ function AppInner() {
       }}
     >
       <ConsensusFlash show={consensusReached} />
-      <Header isProcessing={isProcessing} isLowConf={isLowConf} apiError={apiError} />
+      <Header isProcessing={isProcessing} isLowConf={isLowConf} apiError={apiError}
+              researchMode={researchMode} onToggleResearch={() => setResearchMode(v => !v)} />
 
       <div className="mx-auto flex min-h-[calc(100vh-57px)] max-w-[1440px] flex-col lg:flex-row">
         <Sidebar memoryHits={memoryHits} />
@@ -567,6 +572,11 @@ function AppInner() {
                 <div ref={answerRef}>
                   <AnswerCard result={result} onReset={reset} prevScore={prevScore} />
                 </div>
+              )}
+
+              {/* Upgrade 8 — Research Dashboard */}
+              {showAnswer && (
+                <ResearchDashboard result={result} />
               )}
             </div>
           </div>
